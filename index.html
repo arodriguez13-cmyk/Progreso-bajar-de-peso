@@ -5,11 +5,11 @@
 <meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:only light;--bg:#fff8fb;--card:#fff;--ink:#5c2444;--soft:#ffeaf1;--pink:#ffdce8;--plum:#ffa6c6;--on:#561c3b;--deep:#d1487f;--far:#e3a5bf;--s1:#e8437f;--s2:#2a78d6;--sh:0 4px 18px #e8437f1f}
+:root{color-scheme:only light;--bg:#fffafa;--card:#fff;--ink:#5f2f30;--soft:#ffeeed;--pink:#ffdedc;--plum:#ffb0ae;--on:#5a2422;--deep:#d3555f;--far:#e6abab;--s1:#e8626b;--s2:#2a78d6;--sh:0 4px 18px #e8626b1f}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
 header,section{padding:clamp(20px,4vw,44px) max(5vw,16px)}header>*,section>*,nav>div{max-width:920px;margin-inline:auto}
-header{background:linear-gradient(#ffd3e2,var(--pink));padding-bottom:16px}.s{background:var(--soft)}
+header{background:linear-gradient(#ffd0ce,var(--pink));padding-bottom:16px}.s{background:var(--soft)}
 h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin-block:0 6px}h2{font-size:clamp(25px,4.5vw,34px);line-height:1.1;margin-block:0 8px}h3{font-size:20px;line-height:1.25;margin:26px 0 10px}
 p{margin-block:0 12px}ul{list-style:none;padding:0;margin:0}a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
@@ -52,8 +52,11 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 .tl button,.co,#kpi li,.gr figure,#med li{box-shadow:var(--sh)}.tl button,#kpi li{background:var(--card)}
 #que{grid-template-columns:repeat(3,minmax(0,1fr))}#que button{min-height:104px;padding:10px 4px}#que [aria-pressed=true]{background:var(--plum);color:var(--on)}#que [aria-pressed=true] .ic{color:inherit}#que b{font-size:16px}
 .op button,.seg button{background:var(--card);border-color:var(--pink);border-radius:18px}.op [aria-pressed=true],.seg [aria-pressed=true]{background:var(--plum);border-color:var(--plum)}.ck button{border-radius:20px}.ck [aria-pressed=true]{background:var(--pink)}
+.we{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--card);border-radius:24px;padding:10px 8px;box-shadow:var(--sh);margin-bottom:16px}.we button{display:grid;justify-items:center;gap:4px;padding:6px 0;border-radius:18px;font-size:15px;line-height:1.1}.we [aria-current]{background:var(--soft);font-weight:700}.we i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:2px solid var(--pink);color:var(--deep);font-style:normal}.we [aria-current] i{background-color:var(--card)}.we .ya i{background:var(--plum);border-color:var(--plum);color:var(--on)}.we .ic{width:22px;height:22px;stroke-width:1.6}.we .hoy{box-shadow:inset 0 0 0 2px var(--s1)}
+.we .pl{border:0;background:radial-gradient(var(--card) 55%,#0000 57%),conic-gradient(var(--s1) var(--p),var(--pink) 0)!important}
+#yay{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:9;background:var(--card);border-radius:28px;padding:20px 28px;box-shadow:0 10px 40px #e8626b55;text-align:center;font-size:21px;font-weight:700;width:max-content;max-width:86vw;pointer-events:none;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}#yay .ic{display:block;margin:0 auto 6px;width:52px;height:52px;color:var(--s1);stroke-width:1.3}#yay u{position:absolute;left:50%;top:40%;width:10px;height:10px;border-radius:50%;opacity:0;animation:vuela 1.1s ease-out}@keyframes vuela{from{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y))}}
 .nuevo{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}.anda{animation:anda .9s ease-out}
-@keyframes pop{from{transform:scale(.2);opacity:.2}}@keyframes anda{from{transform:translate(var(--x),var(--y))}}
+@keyframes pop{from{scale:.2;opacity:.2}}@keyframes anda{from{transform:translate(var(--x),var(--y))}}
 .tl button,.op button,.seg button,.ck button,nav a,.cal button{transition:background .2s,transform .15s}button:active{transform:scale(.97)}#undo button:active{transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -61,7 +64,7 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 <nav aria-label="Vistas"><div><a href="#hoy"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8v4M5 5v10M15 5v10M18 8v4M5 10h10"/></svg>Mi día</a><a href="#mes"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v12H3zM3 9h14M7 3v4M13 3v4"/></svg>Mi mes</a><a href="#comida"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6c-7-4-9 11-3 12 1 .3 2-.5 3-.5s2 .8 3 .5c6-1 4-16-3-12zM10 6c0-2 1-4 3-4"/></svg>Comida</a><a href="#progreso"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 17v-5M10 17V8M15 17V4"/></svg>Progreso</a></div></nav>
 <main id="main" hidden>
 <div id="v-hoy">
-<section id="panel"><div class="dn"><button id="ant" aria-label="Día anterior">‹</button><h2 id="dt"></h2><button id="sig" aria-label="Día siguiente">›</button></div>
+<section id="panel"><div id="w1" class="we" role="group" aria-label="Días de la semana"></div><div class="dn"><button id="ant" aria-label="Día anterior">‹</button><h2 id="dt"></h2><button id="sig" aria-label="Día siguiente">›</button></div>
 <p id="dinfo" style="text-align:center"></p><p style="text-align:center"><button class="lite" id="ahoy">Volver a hoy</button></p>
 <div id="prep" class="ck"></div>
 <div id="act"><h3 id="atit"></h3><p id="sug"></p><div id="que" class="tl" role="group" aria-labelledby="atit"></div><div id="zon"><h3 id="ztit">¿Qué parte quieres trabajar?</h3><p id="zinfo"></p><div id="zo" class="op" role="group" aria-labelledby="ztit"></div></div><div id="adet"></div><div id="ej" class="ck"></div>
@@ -71,7 +74,7 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 <p id="alerta" class="read" hidden></p><label for="nota" style="margin-top:12px">Nota del día<textarea id="nota" maxlength="1000" placeholder="Qué te costó, qué te gustó, cómo dormiste"></textarea></label></section>
 </div>
 <div id="v-comida" hidden>
-<section id="plato"><div class="dn"><button id="ant2" aria-label="Día anterior">‹</button><h2 id="dt2"></h2><button id="sig2" aria-label="Día siguiente">›</button></div>
+<section id="plato"><div id="w2" class="we" role="group" aria-label="Días de la semana"></div><div class="dn"><button id="ant2" aria-label="Día anterior">‹</button><h2 id="dt2"></h2><button id="sig2" aria-label="Día siguiente">›</button></div>
 <p id="dinfo2" style="text-align:center"></p><p style="text-align:center"><button class="lite" id="ahoy2">Volver a hoy</button></p>
 <h3>¿Qué comiste?</h3><div id="tiles" class="tl" role="group" aria-label="Comidas del día"></div><div id="com"></div>
 <h3>Agua</h3><div id="vs" role="group" aria-label="Vasos de agua"></div><div id="agua"><b id="vasos" aria-live="polite"></b><button id="menos" aria-label="Quitar un vaso">−</button><button id="mas" aria-label="Agregar un vaso">+</button></div>
@@ -88,7 +91,7 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 <p id="err" role="alert"></p><p><button class="btn">Guardar medidas</button> <button type="button" class="lite" id="cancel" hidden>Cancelar</button></p></form>
 <h3>Tus medidas</h3><ul id="med"></ul><p>Si pesarte te angustia o tienes mareos, déjalo y coméntalo en tu control médico. Tu avance también se ve en las sesiones y en la cintura.</p></section>
 <section class="s"><h2>Para armar febrero</h2><label for="cierre">¿Qué comida o ejercicio no quieres repetir?<textarea id="cierre" maxlength="1500"></textarea></label><p style="margin-top:14px"><button class="btn" id="copiar">Copiar mi resumen</button></p><textarea id="res" aria-label="Resumen para copiar" readonly hidden style="min-height:220px"></textarea><p>El 31 de enero pégaselo a Claude y ajusten juntos el plan de febrero. Los dibujos de los ejercicios están en <a href="https://claude.ai/artifact/Aa5uhxpeKRd3PDcw4atJFK">Mi plan de enero</a>.</p></section></div>
-</main><div id="tip" hidden></div><div id="undo" role="status" hidden><span>Medida borrada</span><button id="ub">Deshacer</button></div>
+</main><div id="tip" hidden></div><div role="status"><div id="yay" hidden></div></div><div id="undo" role="status" hidden><span>Medida borrada</span><button id="ub">Deshacer</button></div>
 <script>{
 const $=i=>document.getElementById(i),two=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -141,17 +144,29 @@ async function pump(c,id){const p=c+'/'+id;if(vuelo[p])return;vuelo[p]=1;let mal
   catch(e){if(++mal<4&&e?.code==='unavailable'){await new Promise(r=>setTimeout(r,1500*mal));continue}di('No se pudo guardar tu último cambio. Revisa tu conexión y vuelve a marcarlo.');break}}
  delete vuelo[p]}
 function save(c,id,v){if(!ready)return;if(v)S[c][id]=v;else delete S[c][id];pend[c+'/'+id]=v;pump(c,id);draw()}
-const setD=(n,f)=>{const v=structuredClone(dd(n));f(v);save('dias',D(n),v)};
+const setD=(n,f)=>{if(!ready)return;const v=structuredClone(dd(n)),e=n===dia&&estado();f(v);save('dias',D(n),v);if(e)festeja(e)};
 
 const row=(id,on,t,s)=>`<button id="${id}" aria-pressed="${!!on}">${tick}<span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></button>`;
 function put(el,h){if(el._h===h)return;const a=document.activeElement,id=el.contains(a)&&a.id;el._h=h;
  /* cambia solo las piezas distintas, para no perder el toque que está en curso */
  const t=document.createElement('template');t.innerHTML=h;const N=[...t.content.children],O=[...el.children];
  if(!O.length||N.length!==O.length||N.some((x,i)=>x.tagName!==O[i].tagName||x.id!==O[i].id))el.innerHTML=h;
- else N.forEach((x,i)=>{const o=O[i];if(o.outerHTML===x.outerHTML)return;for(const k of x.attributes)if(o.getAttribute(k.name)!==k.value)o.setAttribute(k.name,k.value);if(o.innerHTML!==x.innerHTML)o.innerHTML=x.innerHTML});
+ else N.forEach((x,i)=>{const o=O[i];if(o.outerHTML===x.outerHTML)return;for(const k of[...o.attributes])if(!x.hasAttribute(k.name))o.removeAttribute(k.name);for(const k of x.attributes)if(o.getAttribute(k.name)!==k.value)o.setAttribute(k.name,k.value);if(o.innerHTML!==x.innerHTML)o.innerHTML=x.innerHTML});
  if(id&&document.activeElement?.id!==id)$(id)?.focus()}
 function val(el,v){if(document.activeElement!==el||el.tagName==='SELECT')el.value=v??''}
 const dolorProm=(k,a,b)=>{const v=[];for(let i=a;i<=b;i++)if(dd(i)[k]!=null)v.push(dd(i)[k]);return v.length?v.reduce((x,y)=>x+y)/v.length:null};
+
+function drawSem(){const a=dia<4?1:4+7*sem(dia),b=dia<4?3:a+6,L=['D','L','M','M','J','V','S'];
+ const f=(w,cl,dentro,di)=>put($(w),Array.from({length:b-a+1},(_,i)=>{const n=a+i,k=at(D(n)).getDay();return`<button id="${w}-${n}" class="${cl(n)}${D(n)===today()?' hoy':''}"${n===dia?' aria-current="date"':''} aria-label="${DN[k]} ${n}, ${di(n)}"><span>${L[k]}</span>${dentro(n)}<span>${n}</span></button>`}).join(''));
+ f('w1',n=>hecho(n)?'ya':'',n=>`<i>${ic(QI[qs(n)[0]||'nada'])}</i>`,n=>(qs(n).length?junta(qs(n).map(k=>QUE[k][0].toLowerCase())):'descanso')+(hecho(n)?', hecho':''));
+ const c=n=>Object.values(dd(n).come||{}).filter(Boolean).length;
+ f('w2',()=>'',n=>`<i class="pl" style="--p:${c(n)*25}%">${c(n)||''}</i>`,n=>c(n)+' de 4 comidas')}
+/* celebra solo cuando se acaba de cumplir algo */
+let yT;const CO=['#ffb0ae','#e8626b','#ffd27d','#7db4f0'];
+function yay(t,i){const y=$('yay');y.innerHTML=ic(i)+t+Array.from({length:14},(_,j)=>{const a=j/14*6.283;return`<u style="background:${CO[j%4]};--x:${Math.round(Math.cos(a)*150)}px;--y:${Math.round(Math.sin(a)*120)}px"></u>`}).join('');y.hidden=false;clearTimeout(yT);yT=setTimeout(()=>{y.hidden=true},2200)}
+const estado=()=>({h:hecho(dia),f:nF(),r:nR(),v:dd(dia).agua||0,c:Object.values(dd(dia).come||{}).filter(Boolean).length});
+function festeja(a){const b=estado();if(b.h&&!a.h){const f=b.f>a.f,q=b.r>a.r;yay(f&&b.f===8?'¡Cargaste los 8 discos!':f&&q?'¡Un disco y una etapa más!':f?'¡Cargaste un disco!':'¡Avanzaste una etapa!',QI[qs(dia)[0]])}
+ else if(b.c===4&&a.c<4)yay('¡Anotaste tus 4 comidas!',ICO[1]);else if(b.v>=8&&a.v<8)yay('¡Botella llena!','<path d="M10 2c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>')}
 
 function drawDia(){const n=dia,t=tipo(n),d=dd(n),w=W[n>3?sem(n):0],h=today(),f=D(n);
  $('dt').textContent=DN[at(f).getDay()].replace(/^./,c=>c.toUpperCase())+' '+n+' de enero';
@@ -264,7 +279,7 @@ for(const el of document.querySelectorAll('.gr svg')){const near=e=>{const g=GR[
  el.onkeydown=e=>{const g=GR[el.id],s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s&&g?.fs){e.preventDefault();tip(el.id,Math.max(0,Math.min(g.fs.length-1,(g.i??0)+s)))}}}
 addEventListener('scroll',notip,{passive:true});
 
-function draw(){if(!ready)return;drawTop();drawDia();drawMes();drawPro()}
+function draw(){if(!ready)return;drawTop();drawSem();drawDia();drawMes();drawPro()}
 const V=['hoy','mes','comida','progreso'];
 function vista(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';for(const k of V)$('v-'+k).hidden=k!==v;$('ind').hidden=v==='comida';$('com2').hidden=v!=='comida';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));notip();if(ready&&v==='progreso')graf()}
 const ir=n=>{guardaNota();dia=n;libre=n!==clamp();document.activeElement?.blur();draw()};
@@ -292,6 +307,7 @@ for(const k of TX){$(k).oninput=()=>{clearTimeout(nT);nT=setTimeout(guardaNota,9
 $('com').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;guardaNota();const i=b.dataset.m,v=$('m'+i).value.trim();if(v.includes(b.textContent))return;const t=v?v+', '+b.textContent:b.textContent;if(t.length>300)return;setD(dia,d=>{d.come={...d.come,[i]:t}});$('co'+i).scrollIntoView({block:'nearest'})};
 function guardaC(){clearTimeout(cT);const v=$('cierre').value;if(ready&&cT&&v!==(S.mes.cierre?.texto||''))save('mes','cierre',{texto:v});cT=0}
 $('cierre').oninput=()=>{clearTimeout(cT);cT=setTimeout(guardaC,900)};$('cierre').onblur=guardaC;
+for(const w of['w1','w2'])$(w).onclick=e=>{const b=e.target.closest('button');if(b)ir(+b.id.slice(3))};
 $('calc').onclick=e=>{const b=e.target.closest('button');if(b){ir(+b.id.slice(1));scrollTo(0,0)}};$('cal').onclick=e=>{const b=e.target.closest('button');if(b){ir(+b.id.slice(1));location.hash='hoy'}};
 const limpia=()=>{editando=null;fdirty=false;for(const k of['peso','cintura','grasa'])$(k).value='';$('fecha').value=today();$('err').textContent='';$('cancel').hidden=true;$('ft').textContent='Anota tus medidas'};
 $('fecha').oninput=()=>{fdirty=true};$('cancel').onclick=limpia;
