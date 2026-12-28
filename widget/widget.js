@@ -14,14 +14,14 @@ const hourOf = (now, zone) => +formatOf("en-US", { timeZone: zone, hour: "numeri
 
 // El plan: n es el día de enero de 2027. Del 4 al 31 hay 4 semanas iguales.
 const KIND = ["A", "bici", "libre", "bici", "B", "paseo", "libre"];
-const NAME = { A: "Fuerza A", B: "Fuerza B", bici: "Bici", paseo: "Paseo", libre: "Descanso" };
+const NAME = { A: "Pesas", B: "Pesas", bici: "Bici", paseo: "Caminar", libre: "Libre" };
 const ICON = { A: "barbell", B: "barbell", bici: "bicycle", paseo: "person-simple-walk" };
 const WD = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
 const WEEK = [{ s: 2, bici: 15, paseo: 20 }, { s: 2, bici: 20, paseo: 20 }, { s: 3, bici: 20, paseo: 25 }, { s: 3, bici: 25, paseo: 30 }];
 const kindOf = n => KIND[(n - 4) % 7], weekIx = n => Math.floor((n - 4) / 7);
 const PLAN = Array.from({ length: 28 }, (_, i) => i + 4);
 const isLift = n => kindOf(n) === "A" || kindOf(n) === "B", isRest = n => kindOf(n) === "libre";
-const info = n => (isLift(n) ? WEEK[weekIx(n)].s + " series" : isRest(n) ? "Día libre" : WEEK[weekIx(n)][kindOf(n)] + " minutos");
+const info = n => (isLift(n) ? WEEK[weekIx(n)].s + " series" : isRest(n) ? "Descansa" : WEEK[weekIx(n)][kindOf(n)] + " minutos");
 const dayN = ctx => dayOf(ctx.now, ctx.timeZone) - dayAt(2027, 1, 1) + 1;
 const keyOf = n => (n < 4 ? 0 : n > 31 ? 32 : n);   // antes y después del plan hay una sola marca
 const cut = (s, n) => s.slice(0, n);
@@ -37,9 +37,10 @@ const look = ctx => {
   return { ...r, label: done ? "Hecho hoy" : late ? "Aún te toca" : isRest(n) ? "Hoy" : "Hoy te toca", title: NAME[kindOf(n)], sub: done || isRest(n) ? next : isLift(n) ? "Desde las 19 h" : info(n), act: isRest(n) ? "Descansé" : kindOf(n) === "paseo" ? "Lo hice" : "La hice" };
 };
 
+// Rosado salmón, como la app, también de noche (un tono más suave). Si falta lo de hoy, el fondo es un salmón más intenso.
 const skin = late => late
-  ? { ground: P("#8C2F5B", "#6B2145"), ink: P("#FFFFFF", "#FFE6EF"), gray: P("#FFE3EC", "#F3C6D6"), accent: P("#FFA9C8", "#FF9CC0") }
-  : { ground: P("#FFDCE7", "#3A1728"), ink: P("#4F1733", "#FFE6EF"), gray: P("#4F1733CC", "#FFE6EFBF"), accent: P("#C42A68", "#FF86B0") };
+  ? { ground: P("#FFB0AE", "#DC7270"), ink: P("#5A2422", "#2E0B0B"), gray: P("#5A2422E6", "#2E0B0BE6"), accent: P("#B8323D", "#6E101B"), btn: P("#FFF1F0", "#F9C6C3") }
+  : { ground: P("#FFDEDC", "#DC8784"), ink: P("#5F2F30", "#381012"), gray: P("#5F2F30D9", "#381012E6"), accent: P("#D3454F", "#7A1420"), btn: P("#FFAAA8", "#F9C6C3") };
 
 const text = (c, s, font, weight = "regular", o = {}) => Text(String(s), { font, weight, color: weight === "regular" ? c.gray : c.ink, lineLimit: 1, ...o });
 
@@ -47,9 +48,9 @@ const text = (c, s, font, weight = "regular", o = {}) => Text(String(s), { font,
 const barbell = (c, w, h, k) => {
   const dw = Math.round(w * 0.062), stub = Math.round(w * 0.05), grip = w - 8 * dw - 2 * stub - 30, off = { color: c.ink, opacity: 0.2 };
   const disc = (i, right) => RoundedRectangle({ radius: dw * 0.35, width: dw, height: Math.round(h * [1, 0.88, 0.74, 0.6][i]), fill: k > i * 2 + right ? c.accent : off, accentable: true });
-  const rod = (width, t) => Capsule({ width, height: t, fill: c.ink });
+  const rod = (width, t) => Capsule({ width, height: t, fill: c.accent });
   return HStack({ spacing: 3, width: w, height: h, label: k + " de 8 discos cargados" },
-    rod(stub, 5), [3, 2, 1, 0].map(i => disc(i, 0)), RoundedRectangle({ radius: 6, width: grip, height: Math.round(h * 0.29), fill: c.ink }), [0, 1, 2, 3].map(i => disc(i, 1)), rod(stub, 5));
+    rod(stub, 5), [3, 2, 1, 0].map(i => disc(i, 0)), RoundedRectangle({ radius: 6, width: grip, height: Math.round(h * 0.29), fill: c.accent }), [0, 1, 2, 3].map(i => disc(i, 1)), rod(stub, 5));
 };
 
 // La ruta: 12 paradas, una por cada bici o paseo, hasta la bandera.
@@ -62,7 +63,7 @@ const route = (c, w, k) => {
 
 const button = (c, v, o = {}) => {
   const pill = (label, color, extra) => Text(label, { font: 15, weight: "semibold", color, lineLimit: 1, height: 36, padding: { horizontal: 14 }, clip: "capsule", ...extra, ...o });
-  return v.done ? Button({ action: "undo" }, pill("Deshacer", c.ink, { border: { color: { color: c.ink, opacity: 0.3 }, width: 1 } })) : Button({ action: "mark" }, pill(v.act, c.ground, { background: c.ink }));
+  return v.done ? Button({ action: "undo" }, pill("Deshacer", c.ink, { border: { color: { color: c.ink, opacity: 0.3 }, width: 1 } })) : Button({ action: "mark" }, pill(v.act, c.ink, { background: c.btn }));
 };
 
 const hero = (c, v, font) => VStack({ align: "leading", spacing: 2, maxWidth: "infinity", frameAlign: "leading" },
