@@ -66,6 +66,8 @@ const button = (c, v, o = {}) => {
   return v.done ? Button({ action: "undo" }, pill("Deshacer", c.ink, { border: { color: { color: c.ink, opacity: 0.3 }, width: 1 } })) : Button({ action: "mark" }, pill(v.act, c.ink, { background: c.btn }));
 };
 
+// Todo abre la app al tocarlo, menos los botones de marcar.
+const go = node => Link(PAGE, node);
 const hero = (c, v, font) => VStack({ align: "leading", spacing: 2, maxWidth: "infinity", frameAlign: "leading" },
   text(c, v.label, 15), text(c, v.title, font, "bold", { contentTransition: "numericText", accentable: true }));
 
@@ -75,21 +77,22 @@ const rows = (ctx, c, v) => {
   return VStack({ spacing: 0, maxWidth: "infinity" }, [0, 1, 3, 4, 5].map(i => {
     const d = first + i, kind = kindOf(d), on = !!ctx.state.log[d], name = NAME[kind];
     return HStack({ spacing: 8, height: 32, maxWidth: "infinity" },
+      go(HStack({ spacing: 8, height: 32, maxWidth: "infinity" },
       Icon(ICON[kind], { font: 17, weight: "semibold", color: d === v.n ? c.accent : c.ink, width: 22 }),
       text(c, name, 15, "semibold", { maxWidth: "infinity", frameAlign: "leading" }),
-      text(c, WD[i] + " " + d, 13, "regular", { width: 48, frameAlign: "trailing", textAlign: "trailing" }),
+      text(c, WD[i] + " " + d, 13, "regular", { width: 48, frameAlign: "trailing", textAlign: "trailing" }))),
       d <= v.n ? Button({ action: "toggle", args: { day: d } }, Icon(on ? "check-circle" : "circle", { font: 20, style: on ? "fill" : "bold", color: on ? c.accent : c.ink, width: 32, height: 32, frameAlign: "trailing", label: (on ? "Hecho, " : "Sin hacer, ") + name }))
         : text(c, cut(info(d), 2).trim() + (isLift(d) ? " ser." : " min"), 13, "regular", { width: 44, frameAlign: "trailing", textAlign: "trailing" }));
   }));
 };
 const caption = (c, a, b) => HStack({ spacing: 8, maxWidth: "infinity" }, text(c, a, 13, "semibold", { maxWidth: "infinity", frameAlign: "leading" }), text(c, b, 13, "regular", { fixedSize: true }));
-const month = (ctx, c, v) => VStack({ spacing: 8, maxWidth: "infinity" },
+const month = (ctx, c, v) => go(VStack({ spacing: 8, maxWidth: "infinity" },
   Dots({ data: PLAN.map(d => (isRest(d) ? null : ctx.state.log[d] ? 1 : 0)), columns: 14, gap: 0.3, color: c.accent, empty: { color: c.ink, opacity: 0.2 }, ...(v.plan && !isRest(v.n) ? { today: v.n - 4 } : {}), maxWidth: "infinity", height: 42, label: v.lifts + v.moves + " de 20 días activos" }),
-  caption(c, "Días activos del mes", v.lifts + v.moves + " de 20"));
+  caption(c, "Días activos del mes", v.lifts + v.moves + " de 20")));
 
 const bar = (c, v, w, h) => Link(PAGE, VStack({ spacing: 8, width: w }, barbell(c, w, h, v.lifts), caption(c, "Sesiones de fuerza", v.lifts + " de 8")));
-const trip = (c, v, w) => VStack({ spacing: 6, width: w }, route(c, w, v.moves), caption(c, "Bici y paseos", v.moves + " de 12"));
-const top = (c, v) => HStack({ spacing: 8, align: "center", maxWidth: "infinity" }, hero(c, v, 28), HStack({ margin: { trailing: -4 } }, button(c, v)));
+const trip = (c, v, w) => go(VStack({ spacing: 6, width: w }, route(c, w, v.moves), caption(c, "Bici y paseos", v.moves + " de 12")));
+const top = (c, v) => HStack({ spacing: 8, align: "center", maxWidth: "infinity" }, go(hero(c, v, 28)), HStack({ margin: { trailing: -4 } }, button(c, v)));
 
 widget = {
   layout: 2,
@@ -120,10 +123,10 @@ widget = {
     const v = look(ctx), c = skin(v.late), f = ctx.family, W = ctx.width - 40, H = ctx.height - 40;
     const root = { containerBackground: { linear: [c.ground, c.ground] }, tint: c.accent, color: c.ink, design: "rounded", padding: 4, spacing: 0, align: "leading", ...FULL };
     const gap = Spacer({ minLength: 6 });
-    if (f === "small") return VStack(root, text(c, v.label, 15), text(c, v.title, 17, "bold", { accentable: true }), gap, barbell(c, W, 34, v.lifts), gap,
+    if (f === "small") return VStack(root, go(VStack({ align: "leading", spacing: 0, ...FULL, frameAlign: "topLeading" }, text(c, v.label, 15), text(c, v.title, 17, "bold", { accentable: true }), gap, barbell(c, W, 34, v.lifts))), Spacer({ minLength: 8 }),
       HStack({ margin: { horizontal: -4, bottom: -4 }, maxWidth: "infinity" }, button(c, v, { maxWidth: "infinity" })));
     if (f === "medium") { const w = 156; return HStack({ ...root, spacing: 16 },
-      VStack({ align: "leading", spacing: 0, ...FULL, frameAlign: "leading" }, hero(c, v, 28), text(c, v.sub, 15, "regular", { padding: { top: 2 } }), gap, HStack({ margin: { leading: -4, bottom: -4 } }, button(c, v, { maxWidth: "infinity" }))),
+      VStack({ align: "leading", spacing: 0, ...FULL, frameAlign: "leading" }, go(VStack({ align: "leading", spacing: 0, ...FULL, frameAlign: "topLeading" }, hero(c, v, 28), text(c, v.sub, 15, "regular", { padding: { top: 2 } }))), gap, HStack({ margin: { leading: -4, bottom: -4 } }, button(c, v, { maxWidth: "infinity" }))),
       Link(PAGE, VStack({ spacing: 4, width: w, maxHeight: "infinity" }, barbell(c, w, 76, v.lifts), Spacer({ minLength: 0 }), caption(c, "Fuerza", v.lifts + " de 8"), caption(c, "Bici y paseo", v.moves + " de 12")))); }
     if (f === "extraWide") { const w = Math.floor((W - 32) / 2); return HStack({ ...root, spacing: 32 },
       VStack({ spacing: 0, width: w, maxHeight: "infinity" }, top(c, v), gap, bar(c, v, w, 96), gap, trip(c, v, w)),

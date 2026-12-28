@@ -1,8 +1,8 @@
 {
- "skill": "f578aba9.9cdc9fa6",
+ "skill": "f578aba9.4b6519e0",
  "harness": "1.1",
  "name": "Mi avance de enero",
- "prompt": "Pasar mi avance de enero a la pantalla de inicio y que quede como widget para recordar que debo avanzar. Me encantó la pesa que se va llenando. En rosado salmón pastel claro, igual que la app: no me gusta que se ponga burdeo.",
+ "prompt": "Pasar mi avance de enero a la pantalla de inicio y que quede como widget para recordar que debo avanzar. Me encantó la pesa que se va llenando. En rosado salmón pastel claro, igual que la app: no me gusta que se ponga burdeo. Al tocar el widget, que me lleve a la aplicación.",
  "look": {
   "level": 3,
   "style": "Loaded barbell",
