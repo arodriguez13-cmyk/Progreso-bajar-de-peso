@@ -1,0 +1,4 @@
+# Archivos que genera el revisor del widget
+widget/*
+!widget/widget.js
+!widget/widget.json
