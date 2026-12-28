@@ -2,23 +2,22 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Mi avance de enero</title>
 <meta name="claude:search" content="Registro personal de enero de 2027 en español, en rosado pastel. Cada día se elige qué ejercicio hacer (pesas por parte del cuerpo, bici, caminar, trotar o nadar), se marca si se hizo y se anota lo que se comió, el agua, la comida chatarra y el alcohol, además de dolor, peso, cintura y porcentaje de grasa. La comida tiene su propia pestaña. Una tabla junta ejercicio y alimentación por semana. Muestra una barra con discos que se llena con cada sesión de fuerza, un camino con una bicicleta que avanza con cada bici o paseo, un calendario y gráficos de avance. También: diario de comidas, seguimiento de hábitos, diario de entrenamiento, control de peso.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff7fa,#26101b);--card:light-dark(#fff,#321523);--ink:light-dark(#4f1733,#ffe6ef);--soft:light-dark(#ffe4ed,#3a1a2a);--pink:light-dark(#ffcadb,#57263d);--plum:light-dark(#8c2f5b,#ffb3cd);--on:light-dark(#fff,#33101f);--far:light-dark(#dc9db6,#96607a);--s1:light-dark(#c42a68,#e0598c);--s2:light-dark(#2a78d6,#3987e5)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#fff8fb;--card:#fff;--ink:#5c2444;--soft:#ffeaf1;--pink:#ffdce8;--plum:#ffa6c6;--on:#561c3b;--deep:#d1487f;--far:#e3a5bf;--s1:#e8437f;--s2:#2a78d6;--sh:0 4px 18px #e8437f1f}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
 header,section{padding:clamp(20px,4vw,44px) max(5vw,16px)}header>*,section>*,nav>div{max-width:920px;margin-inline:auto}
-header{background:var(--pink);padding-bottom:20px}.s{background:var(--soft)}
+header{background:linear-gradient(#ffd3e2,var(--pink));padding-bottom:16px}.s{background:var(--soft)}
 h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin-block:0 6px}h2{font-size:clamp(25px,4.5vw,34px);line-height:1.1;margin-block:0 8px}h3{font-size:20px;line-height:1.25;margin:26px 0 10px}
 p{margin-block:0 12px}ul{list-style:none;padding:0;margin:0}a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--s1);outline-offset:2px}
-#ind{display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#bar,#ruta{display:block;width:100%;max-width:560px;height:auto;margin-block:8px}#ruta{overflow:visible}#ruta .v{fill:var(--bg);stroke:var(--far);stroke-width:2}#ruta .l{fill:var(--s1)}#bar .v{fill:var(--bg);stroke:var(--far);stroke-width:2;stroke-dasharray:4 4}#bar .l{fill:var(--s1)}
+#bar,#ruta{display:block;width:100%;max-width:560px;height:auto;margin-block:8px}#ruta{overflow:visible}#ruta .v{fill:var(--bg);stroke:var(--far);stroke-width:2}#ruta .l{fill:var(--s1)}#bar .v{fill:var(--bg);stroke:var(--far);stroke-width:2;stroke-dasharray:4 4}#bar .l{fill:var(--s1)}
 #top,#top2{margin:0;font-size:18px}#msg{background:var(--plum);color:var(--on);padding:12px 16px;border-radius:14px;margin-top:12px}
 nav{position:sticky;top:0;z-index:5;background:var(--pink);padding:0 max(5vw,16px) 10px}nav>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}@media(max-width:420px){nav a{font-size:15px}}
-nav a{display:grid;place-items:center;min-height:46px;border-radius:14px;background:var(--bg);text-decoration:none;font-weight:500}nav a[aria-current]{background:var(--plum);color:var(--on)}
+nav a{display:grid;place-items:center;align-content:center;gap:2px;min-height:62px;border-radius:18px;background:var(--card);text-decoration:none;font-weight:500;line-height:1.1}nav .ic{width:24px;height:24px;stroke-width:1.6;color:var(--deep)}nav a[aria-current] .ic{color:inherit}nav a[aria-current]{background:var(--plum);color:var(--on)}
 .btn{min-height:48px;padding:0 20px;border-radius:24px;background:var(--plum);color:var(--on);font-weight:700}.lite{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--far);font-weight:500}
 .dn{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;text-align:center;margin-bottom:14px}.dn button{height:48px;border-radius:50%;background:var(--soft);font-size:26px;line-height:1}.dn h2{margin:0}.dn button:disabled{opacity:.35}
 .seg{border:0;padding:0;margin:0}
@@ -44,18 +43,28 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 .lg{display:flex;gap:16px;font-size:15px}.lg span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:var(--s1)}.lg span+span::before{background:var(--s2)}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.35;white-space:pre-line}
 #med li{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px}#med li{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#med li>div{flex:1 1 190px}
-#err{color:light-dark(#9c1c1c,#ffb0a0);font-weight:500}
+#err{color:#9c1c1c;font-weight:500}
 #undo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:24px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;z-index:8}#undo button{font-weight:700;min-height:44px;padding:0 12px;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* tarjetas de avance */
+.ind{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.ind>div{background:var(--card);border-radius:24px;padding:12px 18px 16px;box-shadow:var(--sh)}.ind p{margin:0;font-size:17px;text-align:center}.ind svg{margin-inline:auto!important}
+#com2{grid-template-columns:repeat(2,minmax(0,1fr))}#com2 svg{display:block;height:130px;width:100%}#com2 .v{fill:var(--soft)}#com2 .l{fill:var(--plum)}
+.tl button,.co,#kpi li,.gr figure,#med li{box-shadow:var(--sh)}.tl button,#kpi li{background:var(--card)}
+#que{grid-template-columns:repeat(3,minmax(0,1fr))}#que button{min-height:104px;padding:10px 4px}#que [aria-pressed=true]{background:var(--plum);color:var(--on)}#que [aria-pressed=true] .ic{color:inherit}#que b{font-size:16px}
+.op button,.seg button{background:var(--card);border-color:var(--pink);border-radius:18px}.op [aria-pressed=true],.seg [aria-pressed=true]{background:var(--plum);border-color:var(--plum)}.ck button{border-radius:20px}.ck [aria-pressed=true]{background:var(--pink)}
+.nuevo{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}.anda{animation:anda .9s ease-out}
+@keyframes pop{from{transform:scale(.2);opacity:.2}}@keyframes anda{from{transform:translate(var(--x),var(--y))}}
+.tl button,.op button,.seg button,.ck button,nav a,.cal button{transition:background .2s,transform .15s}button:active{transform:scale(.97)}#undo button:active{transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>Mi avance de enero</h1><div id="ind"><div><svg id="bar" viewBox="0 0 400 120" role="img" aria-label="Barra con un disco por sesión de fuerza"></svg><p id="top" aria-live="polite"></p></div><div><svg id="ruta" viewBox="0 0 400 120" role="img" aria-label="Camino con una bicicleta que avanza una etapa por cada día de bici, caminar, trotar o nadar"></svg><p id="top2" aria-live="polite"></p></div></div><p id="msg" role="status">Abriendo tus registros…</p></header>
-<nav aria-label="Vistas"><div><a href="#hoy">Mi día</a><a href="#mes">Mi mes</a><a href="#comida">Comida</a><a href="#progreso">Progreso</a></div></nav>
+<header><h1>Mi avance de enero</h1><div id="ind" class="ind"><div><svg id="bar" viewBox="0 0 400 120" role="img" aria-label="Barra con un disco por sesión de fuerza"></svg><p id="top" aria-live="polite"></p></div><div><svg id="ruta" viewBox="0 0 400 120" role="img" aria-label="Camino con una bicicleta que avanza una etapa por cada día de bici, caminar, trotar o nadar"></svg><p id="top2" aria-live="polite"></p></div></div><div id="com2" class="ind" hidden><div><svg id="platof" viewBox="0 0 130 130" role="img" aria-label="Plato que se llena con cada comida anotada"></svg><p id="top3"></p></div><div><svg id="botella" viewBox="0 0 130 130" role="img" aria-label="Botella que se llena con cada vaso de agua"></svg><p id="top4"></p></div></div><p id="msg" role="status">Abriendo tus registros…</p></header>
+<nav aria-label="Vistas"><div><a href="#hoy"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8v4M5 5v10M15 5v10M18 8v4M5 10h10"/></svg>Mi día</a><a href="#mes"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v12H3zM3 9h14M7 3v4M13 3v4"/></svg>Mi mes</a><a href="#comida"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6c-7-4-9 11-3 12 1 .3 2-.5 3-.5s2 .8 3 .5c6-1 4-16-3-12zM10 6c0-2 1-4 3-4"/></svg>Comida</a><a href="#progreso"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 17v-5M10 17V8M15 17V4"/></svg>Progreso</a></div></nav>
 <main id="main" hidden>
 <div id="v-hoy">
 <section id="panel"><div class="dn"><button id="ant" aria-label="Día anterior">‹</button><h2 id="dt"></h2><button id="sig" aria-label="Día siguiente">›</button></div>
 <p id="dinfo" style="text-align:center"></p><p style="text-align:center"><button class="lite" id="ahoy">Volver a hoy</button></p>
 <div id="prep" class="ck"></div>
-<div id="act"><h3 id="atit"></h3><p id="sug"></p><div id="que" class="op" role="group" aria-labelledby="atit"></div><div id="zon"><h3 id="ztit">¿Qué parte quieres trabajar?</h3><p id="zinfo"></p><div id="zo" class="op" role="group" aria-labelledby="ztit"></div></div><div id="adet"></div><div id="ej" class="ck"></div>
+<div id="act"><h3 id="atit"></h3><p id="sug"></p><div id="que" class="tl" role="group" aria-labelledby="atit"></div><div id="zon"><h3 id="ztit">¿Qué parte quieres trabajar?</h3><p id="zinfo"></p><div id="zo" class="op" role="group" aria-labelledby="ztit"></div></div><div id="adet"></div><div id="ej" class="ck"></div>
 <label id="lkg" for="kg">Peso que usaste por mano<select id="kg"></select></label><div id="fin"><h3>¿La hiciste?</h3><div class="seg" id="seg"></div></div></div>
 <div id="desa"><h3>Desafío de la semana</h3><div id="des" class="ck"></div></div></section>
 <section class="s"><h2>¿Cómo te sentiste?</h2><p>El dolor va de 0 (nada) a 10 (el peor).</p><div class="f"><label for="cadera">Dolor de cadera<select id="cadera"></select></label><label for="espalda">Dolor de espalda<select id="espalda"></select></label></div>
@@ -69,7 +78,7 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 <h3>¿Hubo chatarra o alcohol?</h3><div id="gus" class="tl"></div>
 <div id="lmot"><h3 id="mtit">¿Qué pasó? Es opcional.</h3><div id="motivo" class="op" role="group" aria-labelledby="mtit"></div></div></section>
 <section class="s"><h2>Tu mes de comidas</h2><p>Toca un día para abrirlo.</p><p id="ley"></p><div id="calc" class="cal"></div></section></div>
-<div id="v-mes" hidden><section><h2>Tu mes completo</h2><p>Toca un día para elegir qué ejercicio harás o para anotar cómo te fue. Oscuro es ejercicio hecho.</p><div id="cal" class="cal"></div></section></div>
+<div id="v-mes" hidden><section><h2>Tu mes completo</h2><p>Toca un día para elegir qué ejercicio harás o para anotar cómo te fue. Rosado fuerte es ejercicio hecho.</p><div id="cal" class="cal"></div></section></div>
 <div id="v-progreso" hidden>
 <section><h2>Así vas</h2><ul id="kpi"></ul><p class="read" id="lect"></p>
 <div class="gr" id="gr"><figure><figcaption>Peso, en kilos</figcaption><svg id="g-peso" tabindex="0" role="img" aria-label="Peso en el tiempo. Los valores están en Tus medidas."></svg></figure><figure><figcaption>Cintura, en centímetros</figcaption><svg id="g-cintura" tabindex="0" role="img" aria-label="Cintura en el tiempo. Los valores están en Tus medidas."></svg></figure><figure id="fg"><figcaption>Grasa corporal, en %</figcaption><svg id="g-grasa" tabindex="0" role="img" aria-label="Porcentaje de grasa en el tiempo. Los valores están en Tus medidas."></svg></figure><figure><figcaption>Dolor, de 0 a 10</figcaption><div class="lg"><span>Cadera</span><span>Espalda</span></div><svg id="g-dolor" tabindex="0" role="img" aria-label="Dolor de cadera y espalda por día. Los valores están en Mi día."></svg></figure></div></section>
@@ -90,6 +99,9 @@ const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
 const corta=s=>{const d=at(s);return d.getDate()+' '+MN[d.getMonth()].slice(0,3)};
 const tick='<i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11l5 5L17 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>';
 const TIPO=['A','bici','libre','bici','B','paseo','libre'];
+const QI={pesas:'<path d="M2 8v4M5 5v10M15 5v10M18 8v4M5 10h10"/>',bici:'<circle cx="4.5" cy="13.5" r="3.5"/><circle cx="15.5" cy="13.5" r="3.5"/><path d="M4.5 13.500L7.5 7h5l3 6.500M7.5 7l3 6.5 2-6.500M6 6h3M12.5 7V4.500H15"/>',
+paseo:'<circle cx="10.5" cy="3" r="1.7"/><path d="M10 7l-.5 5 3 2.500V18M9.5 12L7 18M10 7L7 9.500V12M10 7l2 3h2.5"/>',trote:'<circle cx="13" cy="3" r="1.7"/><path d="M11.5 6.500L9 11l3.5 2-1 5M9 11l-2 3.500H3M11.5 6.500L7.5 6 5.5 9M11.5 6.500l2 3H17"/>',
+nado:'<circle cx="14.5" cy="6" r="1.8"/><path d="M4 10l4-4.5 5 5M2 13c2-1.5 3.5-1.5 5.3 0s3.5 1.5 5.4 0 3.3-1.5 5.3 0M2 17c2-1.5 3.5-1.5 5.3 0s3.5 1.5 5.4 0 3.3-1.5 5.3 0"/>',nada:'<path d="M16.5 12A7 7 0 0 1 8 3.5 7 7 0 1 0 16.5 12z"/>'};
 const QUE={pesas:['Pesas','Pesas'],bici:['Bici','Bici'],paseo:['Caminar','A pie'],trote:['Trotar','Trote'],nado:['Nadar','Nado']};
 /* nombre, repeticiones (0 = tiempo), con qué, por lado, cómo se hace */
 const X={silla:['Sentarse y pararse de una silla',10,'sin peso','','Baja lento y empuja con los talones.'],puente:['Puente de glúteos',10,'sin peso','','Boca arriba y rodillas dobladas, sube la cadera.'],talon:['Elevación de talones',12,'sin peso','','Con las manos en una silla o pared, ponte en puntas de pie.'],lado:['Abrir la rodilla de lado',10,'sin peso','por lado','De costado y rodillas dobladas, abre la de arriba sin girar la cadera.'],
@@ -151,7 +163,7 @@ function drawDia(){const n=dia,t=tipo(n),d=dd(n),w=W[n>3?sem(n):0],h=today(),f=D
  const Q=qs(n),fz=Q.includes('pesas'),Z=zs(n),L=lista(n),p=plan(n)[0];
  $('atit').textContent=q===0?'¿Qué quieres hacer hoy?':'¿Qué quieres hacer este día?';
  $('sug').textContent=(p?`Tu plan sugiere ${{pesas:'pesas, cuerpo completo',bici:`bici, ${w.b} minutos`,paseo:`caminar, ${w.p} minutos`}[p]}. `:t==='prep'?'Tu plan parte el lunes 4, pero puedes adelantarte. ':'Tu plan sugiere descansar. ')+'Puedes cambiarlo o elegir más de una cosa.';
- put($('que'),Object.keys(QUE).map(k=>`<button id="q-${k}" aria-pressed="${Q.includes(k)}">${QUE[k][0]}</button>`).join('')+`<button id="q-nada" aria-pressed="${!Q.length}">Descansar</button>`);
+ put($('que'),Object.keys(QUE).map(k=>`<button id="q-${k}" aria-pressed="${Q.includes(k)}">${ic(QI[k])}<b>${QUE[k][0]}</b></button>`).join('')+`<button id="q-nada" aria-pressed="${!Q.length}">${ic(QI.nada)}<b>Descansar</b></button>`);
  $('zon').hidden=!fz;put($('zo'),fz?Object.keys(ZO).map(k=>`<button id="z-${k}" aria-pressed="${Z.includes(k)}">${ZO[k][0]}</button>`).join(''):'');
  if(fz){const i0=n>3?4+7*sem(n):1,ya=[...new Set(MES.filter(m=>m>=i0&&m<n&&hecho(m)).flatMap(zs))].map(z=>ZO[z][0].toLowerCase()),ay=n>1&&hecho(n-1)?zs(n-1):[],rep=Z.filter(z=>ay.includes(z)||(ay.length&&(z==='todo'||ay.includes('todo'))));
   $('zinfo').textContent='Elige una o dos partes.'+(ya.length?` Esta semana ya trabajaste ${junta(ya)}.`:'')+(rep.length?' Ayer ya trabajaste esos músculos: hoy conviene otra parte, o bici o caminar.':'')}
@@ -172,7 +184,7 @@ function drawDia(){const n=dia,t=tipo(n),d=dd(n),w=W[n>3?sem(n):0],h=today(),f=D
  $('alerta').textContent=m;$('alerta').hidden=!m}
 
 let com=0;
-function drawCom(n,d){for(const k of['dt','dinfo'])$(k+'2').textContent=$(k).textContent;for(const k of['ant','sig'])$(k+'2').disabled=$(k).disabled;$('ahoy2').hidden=$('ahoy').hidden;
+function drawCom(n,d){drawPlato(d);for(const k of['dt','dinfo'])$(k+'2').textContent=$(k).textContent;for(const k of['ant','sig'])$(k+'2').disabled=$(k).disabled;$('ahoy2').hidden=$('ahoy').hidden;
  put($('tiles'),CN.map((c,i)=>{const x=d.come?.[i];return`<button id="t-${i}" class="${x?'si':''}" aria-pressed="${com===i}">${ic(ICO[i])}<b>${c}</b><small>${x?esc(x):'Toca para anotar'}</small></button>`}).join(''));
  CN.forEach((_,i)=>{$('co'+i).hidden=com!==i;val($('m'+i),d.come?.[i])});
  const g=d.agua||0;put($('vs'),[1,2,3,4,5,6,7,8].map(i=>`<button id="v-${i}" aria-pressed="${i<=g}" aria-label="${i===1?'1 vaso':i+' vasos'}"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2h18l-2.5 26h-13z"/></svg></button>`).join(''));
@@ -180,14 +192,23 @@ function drawCom(n,d){for(const k of['dt','dinfo'])$(k+'2').textContent=$(k).tex
  put($('gus'),[['chat','Comí chatarra'],['alc','Tomé alcohol']].map(([k,x])=>`<button id="g-${k}" aria-pressed="${!!d[k]}">${IC[k]}<b>${x}</b><small>${d[k]?'Anotado':'Toca si pasó'}</small></button>`).join(''));
  $('lmot').hidden=!d.chat&&!d.alc;put($('motivo'),Object.keys(MOT).map(k=>`<button id="r-${k}" aria-pressed="${d.motivo===k}">${MOT[k]}</button>`).join(''))}
 
+const antes={},svg=(k,h)=>{const e=$(k);if(e._h!==h)e.innerHTML=e._h=h};
+/* cuál pieza se acaba de llenar, para animarla */
+const sube=(k,v)=>{const a=antes[k]??={v:null,n:0,de:0};if(ready&&a.v!==v){a.n=a.v!=null&&v>a.v?v:0;a.de=a.v??v;a.v=v}return a};
 function drawTop(){const c=nF(),x=[[150,96],[250,96],[128,84],[272,84],[106,72],[294,72],[84,60],[316,60]];
- $('bar').innerHTML='<rect x="20" y="55" width="360" height="10" rx="5" fill="var(--far)"/><rect x="162" y="51" width="76" height="18" rx="6" fill="var(--plum)"/>'+x.map(([a,h],i)=>`<rect class="${i<c?'l':'v'}" x="${a-9}" y="${60-h/2}" width="18" height="${h}" rx="6"/>`).join('');
+ const nb=sube('bar',c).n;svg('bar','<rect x="20" y="55" width="360" height="10" rx="5" fill="var(--far)"/><rect x="162" y="51" width="76" height="18" rx="6" fill="var(--deep)"/>'+x.map(([a,h],i)=>`<rect class="${i<c?'l':'v'}${i===nb-1?' nuevo':''}" x="${a-9}" y="${60-h/2}" width="18" height="${h}" rx="6"/>`).join(''));
  const t=today();$('top').textContent=c>=8?'Cargaste los 8 discos. ¡Cumpliste tu meta del mes!'+(c>8?` Y llevas ${c-8} extra.`:''):t<D(4)&&!c?`Cada sesión de fuerza carga un disco. La primera es el lunes 4, en ${days(t,D(4))} ${days(t,D(4))===1?'día':'días'}.`:`Llevas ${c} de 8 sesiones de fuerza.`+(t<=D(31)?` ${c===7?'Te falta 1 disco':`Te faltan ${8-c} discos`}.`:'');
  const kk=nR(),k=Math.min(12,kk),P=Array.from({length:13},(_,i)=>[24+i*27.5,92-9*Math.sin(i*.8)]),ln=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),[bx,by]=P[k];
- $('ruta').innerHTML=`<polyline points="${ln(P)}" fill="none" stroke="var(--far)" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><polyline points="${ln(P.slice(0,k+1))}" fill="none" stroke="var(--s1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`+P.slice(1).map((p,i)=>`<circle class="${i<k?'l':'v'}" cx="${p[0]}" cy="${p[1]}" r="6"/>`).join('')
- +`<path d="M382 100V44" stroke="var(--plum)" stroke-width="4" stroke-linecap="round"/><path d="M382 44l-24 9 24 9z" fill="var(--s1)"/>`
- +`<g transform="translate(${bx} ${by-19})" fill="none" stroke="var(--plum)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-15" r="10"/><circle cx="15" r="10"/><path d="M-15 0L-7-16H9L0 0H-15M0 0L-9-20M-13-20H-5M15 0L8-22H14"/><path d="M0 0L4-12L-8-22L2-40L12-24" stroke-width="5"/><circle cx="6" cy="-49" r="6.5" fill="var(--plum)" stroke="none"/></g>`;
+ const nr=sube('ruta',k),[ax,ay]=P[nr.n?Math.min(12,nr.de):k];svg('ruta',`<polyline points="${ln(P)}" fill="none" stroke="var(--far)" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><polyline points="${ln(P.slice(0,k+1))}" fill="none" stroke="var(--s1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`+P.slice(1).map((p,i)=>`<circle class="${i<k?'l':'v'}" cx="${p[0]}" cy="${p[1]}" r="6"/>`).join('')
+ +`<path d="M382 100V44" stroke="var(--deep)" stroke-width="4" stroke-linecap="round"/><path d="M382 44l-24 9 24 9z" fill="var(--s1)"/>`
+ +`<g transform="translate(${bx} ${by-19})"><g class="${nr.n?'anda':''}" style="--x:${ax-bx}px;--y:${ay-by}px" fill="none" stroke="var(--deep)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-15" r="10"/><circle cx="15" r="10"/><path d="M-15 0L-7-16H9L0 0H-15M0 0L-9-20M-13-20H-5M15 0L8-22H14"/><path d="M0 0L4-12L-8-22L2-40L12-24" stroke-width="5"/><circle cx="6" cy="-49" r="6.5" fill="var(--deep)" stroke="none"/></g></g>`);
  $('top2').textContent=k===12?'Llegaste a la meta: completaste las 12 etapas.'+(kk>12?` Y llevas ${kk-12} extra.`:''):t<D(5)&&!k?'Cada día de bici, caminar, trotar o nadar te avanza una etapa. La primera es el martes 5.':`Llevas ${k} de 12 etapas del camino.`+(t<=D(31)?` ${k===11?'Te falta 1':'Te faltan '+(12-k)} para la meta.`:'')}
+function drawPlato(d){const m=CN.map((_,i)=>!!d.come?.[i]),k=m.filter(Boolean).length,g=d.agua||0,nm=sube('pl'+dia,k).n,q=['M61 61V21A40 40 0 0 0 21 61z','M69 61V21A40 40 0 0 1 109 61z','M61 69V109A40 40 0 0 1 21 69z','M69 69V109A40 40 0 0 0 109 69z'];
+ svg('platof','<circle cx="65" cy="65" r="60" fill="var(--card)" stroke="var(--pink)" stroke-width="5"/>'+q.map((p,i)=>`<path class="${m[i]?'l':'v'}${nm&&m[i]?' nuevo':''}" d="${p}"/>`+`<g transform="translate(${[31,77,31,77][i]} ${[33,33,75,75][i]}) scale(1.1)" fill="none" stroke="${m[i]?'var(--on)':'var(--far)'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICO[i]}</g>`).join(''));
+ $('top3').textContent=k===4?'¡Día completo!':k+' de 4 comidas';
+ const h=Math.min(8,g)*11.5,na=sube('ag'+dia,g).n;
+ svg('botella',`<defs><clipPath id="bo"><path d="M50 22h30v8c0 8 12 9 12 22v62a10 10 0 0 1-10 10H48a10 10 0 0 1-10-10V52c0-13 12-14 12-22z"/></clipPath></defs><g clip-path="url(#bo)"><rect x="30" y="20" width="70" height="110" fill="#eaf3fd"/><g class="${na?'anda':''}" style="--x:0px;--y:11.5px">${g?`<path d="M30 ${124-h}q9-5 17.5 0t17.5 0 17.5 0 17.5 0V150H30z" fill="#7db4f0"/>`:''}</g></g><path d="M50 22h30v8c0 8 12 9 12 22v62a10 10 0 0 1-10 10H48a10 10 0 0 1-10-10V52c0-13 12-14 12-22z" fill="none" stroke="var(--s2)" stroke-width="3.5"/><rect x="47" y="8" width="36" height="13" rx="5" fill="var(--plum)"/>`);
+ $('top4').textContent=g+(g===1?' vaso':' vasos')+' de agua'}
 
 const calen=f=>['L','M','M','J','V','S','D'].map(d=>`<b>${d}</b>`).join('')+'<span></span>'.repeat(4)+MES.map(f).join('');
 function drawMes(){const t=today();put($('cal'),calen(n=>{const y=tipo(n),p=y==='prep'&&PREP[n].every((_,j)=>dd(n).prep?.[j]),ok=hecho(n)||p,no=dd(n).act==='no'&&qs(n).length>0;
@@ -245,7 +266,7 @@ addEventListener('scroll',notip,{passive:true});
 
 function draw(){if(!ready)return;drawTop();drawDia();drawMes();drawPro()}
 const V=['hoy','mes','comida','progreso'];
-function vista(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';for(const k of V)$('v-'+k).hidden=k!==v;$('ind').hidden=v==='comida';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));notip();if(ready&&v==='progreso')graf()}
+function vista(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';for(const k of V)$('v-'+k).hidden=k!==v;$('ind').hidden=v==='comida';$('com2').hidden=v!=='comida';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));notip();if(ready&&v==='progreso')graf()}
 const ir=n=>{guardaNota();dia=n;libre=n!==clamp();document.activeElement?.blur();draw()};
 addEventListener('hashchange',()=>{vista();const y=$('main').offsetTop-document.querySelector('nav').offsetHeight;if(scrollY>y)scrollTo(0,y)});const rg=new ResizeObserver(()=>{if(ready)graf()});rg.observe($('gr'));
 
