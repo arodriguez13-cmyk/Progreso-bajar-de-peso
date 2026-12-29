@@ -2,7 +2,8 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Mi avance de enero</title>
 <meta name="claude:search" content="Registro personal de enero de 2027 en español, en rosado pastel. Cada día se elige qué ejercicio hacer (pesas por parte del cuerpo, bici, caminar, trotar o nadar), se marca si se hizo y se anota lo que se comió, el agua, la comida chatarra y el alcohol, además de dolor, peso, cintura y porcentaje de grasa. La comida tiene su propia pestaña. Una tabla junta ejercicio y alimentación por semana. Muestra una barra con discos que se llena con cada sesión de fuerza, un camino con una bicicleta que avanza con cada bici o paseo, un calendario y gráficos de avance. También: diario de comidas, seguimiento de hábitos, diario de entrenamiento, control de peso.">
-<meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffd0ce"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi avance">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><link rel="icon" href="icono-192.png"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:only light;--bg:#fffafa;--card:#fff;--ink:#5f2f30;--soft:#ffeeed;--pink:#ffdedc;--plum:#ffb0ae;--on:#5a2422;--deep:#d3555f;--far:#e6abab;--s1:#e8626b;--s2:#2a78d6;--sh:0 4px 18px #e8626b1f}
@@ -52,6 +53,7 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 .id .ic{width:16px;height:16px;color:var(--s1);margin-right:5px}
 #med2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}#med2 button{display:grid;justify-items:center;gap:6px;font-size:14px;line-height:1.15;align-content:start}#med2 i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--far);color:var(--far)}#med2 .ic{width:30px;height:30px;stroke-width:1.5}#med2 .ga i{background:var(--plum);border:4px solid #ffd27d;color:var(--on)}#mtx{text-align:center;margin:16px 0 0}
 @media(max-width:370px){#cul li{font-size:14px;grid-template-columns:22px minmax(0,1fr) auto}#cul .ic{width:21px}}
+#insta{background:var(--card);border-radius:20px;padding:14px 18px;margin-bottom:14px;box-shadow:var(--sh)}#insta p{margin:4px 0 0;font-size:16px;line-height:1.35}
 /* tarjetas de avance */
 .ind{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.ind>div{background:var(--card);border-radius:24px;padding:12px 18px 16px;box-shadow:var(--sh)}.ind p{margin:0;font-size:17px;text-align:center}.ind svg{margin-inline:auto!important}
 #com2{grid-template-columns:repeat(2,minmax(0,1fr))}#com2 svg{display:block;height:130px;width:100%}#com2 .v{fill:var(--soft)}#com2 .l{fill:var(--plum)}
@@ -66,7 +68,7 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 .tl button,.op button,.seg button,.ck button,nav a,.cal button{transition:background .2s,transform .15s}button:active{transform:scale(.97)}#undo button:active{transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><h1>Mi avance de enero</h1><div id="ind" class="ind"><div><svg id="bar" viewBox="0 0 400 120" role="img" aria-label="Barra con un disco por sesión de fuerza"></svg><p id="top" aria-live="polite"></p></div><div><svg id="ruta" viewBox="0 0 400 120" role="img" aria-label="Camino con una bicicleta que avanza una etapa por cada día de bici, caminar, trotar o nadar"></svg><p id="top2" aria-live="polite"></p></div></div><div id="com2" class="ind" hidden><div><svg id="platof" viewBox="0 0 130 130" role="img" aria-label="Plato que se llena con cada comida anotada"></svg><p id="top3"></p></div><div><svg id="botella" viewBox="0 0 130 130" role="img" aria-label="Botella que se llena con cada vaso de agua"></svg><p id="top4"></p></div></div><p id="msg" role="status">Abriendo tus registros…</p></header>
+<header><h1>Mi avance de enero</h1><div id="ind" class="ind"><div><svg id="bar" viewBox="0 0 400 120" role="img" aria-label="Barra con un disco por sesión de fuerza"></svg><p id="top" aria-live="polite"></p></div><div><svg id="ruta" viewBox="0 0 400 120" role="img" aria-label="Camino con una bicicleta que avanza una etapa por cada día de bici, caminar, trotar o nadar"></svg><p id="top2" aria-live="polite"></p></div></div><div id="com2" class="ind" hidden><div><svg id="platof" viewBox="0 0 130 130" role="img" aria-label="Plato que se llena con cada comida anotada"></svg><p id="top3"></p></div><div><svg id="botella" viewBox="0 0 130 130" role="img" aria-label="Botella que se llena con cada vaso de agua"></svg><p id="top4"></p></div></div><div id="insta" hidden><b>Primero ponla en tu pantalla de inicio</b><p>En Safari toca Compartir y luego «Agregar a inicio». Ábrela siempre desde ese ícono: lo que anotes aquí en Safari no pasa a la app.</p></div><p id="msg" role="status">Abriendo tus registros…</p></header>
 <nav aria-label="Vistas"><div><a href="#hoy"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8v4M5 5v10M15 5v10M18 8v4M5 10h10"/></svg>Mi día</a><a href="#mes"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v12H3zM3 9h14M7 3v4M13 3v4"/></svg>Mi mes</a><a href="#comida"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6c-7-4-9 11-3 12 1 .3 2-.5 3-.5s2 .8 3 .5c6-1 4-16-3-12zM10 6c0-2 1-4 3-4"/></svg>Comida</a><a href="#progreso"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 17v-5M10 17V8M15 17V4"/></svg>Progreso</a></div></nav>
 <main id="main" hidden>
 <div id="v-hoy">
@@ -98,7 +100,9 @@ input,select,textarea{width:100%;min-height:48px;margin-top:4px;padding:8px 12px
 <h3>Tus medidas</h3><ul id="med"></ul><p>Si pesarte te angustia o tienes mareos, déjalo y coméntalo en tu control médico.</p></section>
 <section id="mescu"><h2>Tu mes completo en deporte</h2><p>Cada día de deporte llena tu figura.</p>
 <div id="cucard"><svg id="cuerpo" viewBox="20 8 160 298" role="img" aria-label="Figura de un cuerpo que se llena con cada día de deporte"></svg><div><p id="cun"></p><p id="cut"></p><ul id="cul"></ul></div></div><h3>Tus medallas</h3><div id="med2" role="group" aria-label="Medallas"></div><p id="mtx" role="status"></p></section>
-<section class="s"><h2>Para armar febrero</h2><label for="cierre">¿Qué comida o ejercicio no quieres repetir?<textarea id="cierre" maxlength="1500"></textarea></label><p style="margin-top:14px"><button class="btn" id="copiar">Copiar mi resumen</button></p><textarea id="res" aria-label="Resumen para copiar" readonly hidden style="min-height:220px"></textarea><p>El 31 de enero pégaselo a Claude para armar juntos el plan de febrero.</p></section></div>
+<section class="s"><h2>Para armar febrero</h2><label for="cierre">¿Qué comida o ejercicio no quieres repetir?<textarea id="cierre" maxlength="1500"></textarea></label><p style="margin-top:14px"><button class="btn" id="copiar">Copiar mi resumen</button></p><textarea id="res" aria-label="Resumen para copiar" readonly hidden style="min-height:220px"></textarea><p>Te sirve para armar tu plan de febrero.</p></section>
+<section id="copia" hidden><h2>Tu copia de seguridad</h2><p>Tus registros viven solo en este teléfono. Guarda una copia cada semana.</p><p id="cuando"></p>
+<p><button class="btn" id="guardar">Guardar copia</button> <button class="lite" id="traer">Recuperar copia</button></p><input type="file" id="arch" accept=".json,application/json" hidden><p id="cmsg" role="status"></p></section></div>
 </main><div id="tip" hidden></div><div role="status"><div id="yay" hidden></div></div><div id="undo" role="status" hidden><span>Medida borrada</span><button id="ub">Deshacer</button></div>
 <script>{
 const $=i=>document.getElementById(i),two=n=>String(n).padStart(2,'0');
@@ -141,6 +145,12 @@ const ic=(d,t)=>`<svg class="ic" viewBox="0 0 20 20" aria-hidden="true">${d}</sv
 const PREP={1:['Descansar y disfrutar el feriado','Tomar harta agua'],2:['Huevos, quesillo y leche','Avena y maíz para cabritas','Pollo, lentejas y jurel','Tomate, lechuga, repollo y zapallo','Palta y fruta'],3:['Cocer 4 huevos','Lavar la fruta','Pesar la barra Z','Revisar las bandas','Medir tu cintura y anotarla en Progreso']};
 const tipo=n=>n<4?'prep':TIPO[(n-4)%7],sem=n=>Math.floor((n-4)/7);
 const clamp=()=>{const t=today();return t<D(1)?1:t>D(31)?31:+t.slice(8)};
+/* Fuera de Claude, los registros se guardan en este teléfono */
+const LOCAL=!window.claude&&/(\.github\.io|^localhost|^127\.0\.0\.1)$/.test(location.hostname),LK='mi-avance-enero';
+const lee=()=>JSON.parse(localStorage.getItem(LK)||'{}');
+const dbLocal=()=>{const L=[],avisa=()=>{const t=lee();for(const[c,f]of L)f({docs:Object.keys(t).filter(p=>p.startsWith(c+'/')).map(p=>({id:p.slice(c.length+1),data:()=>t[p]})),metadata:{fromCache:false}})};
+ const graba=async g=>{const t=lee();g(t);localStorage.setItem(LK,JSON.stringify(t));avisa()};addEventListener('storage',e=>{if(e.key===LK)avisa()});
+ return{doc:p=>({set:v=>graba(t=>{t[p]=v}),delete:()=>graba(t=>{delete t[p]})}),collection:c=>({onSnapshot:f=>{L.push([c,f]);queueMicrotask(avisa)}}),avisa}};
 let db=null,ready=false,S={dias:{},medidas:{},mes:{}},dia=clamp(),libre=false,editando=null,fdirty=false,borrada=null,uT;
 const dd=n=>S.dias[D(n)]||{};
 /* lo elegido manda; si no se elige nada, vale lo que sugiere el plan */
@@ -372,9 +382,23 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({com,dia,libre,editando,fdirty
 function start(d){d=d||{};limpia();if(d.com>=0&&d.com<=3)com=d.com;if(d.dia>=1&&d.dia<=31&&d.libre){dia=d.dia;libre=true}if(d.f){editando=d.editando||null;fdirty=!!d.fdirty;['fecha','peso','cintura','grasa'].forEach((k,i)=>{if(k!=='fecha'||fdirty||editando)$(k).value=d.f[i]});if(editando){$('cancel').hidden=false;$('ft').textContent='Corrige tus medidas'}}draw()}
 hot?.ready?hot.ready(start):start({});vista();drawTop();
 
+/* copia de seguridad: un archivo que se guarda donde la persona quiera */
+function prepara(){$('copia').hidden=false;navigator.storage?.persist?.().catch(()=>{});if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ $('insta').hidden=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ const M=t=>{$('cmsg').textContent=t},cu=()=>{const f=localStorage.getItem(LK+'-copia');$('cuando').textContent=f?`Última copia: ${corta(f)}.`:'Todavía no guardas ninguna copia.'};cu();
+ $('guardar').onclick=async()=>{guardaNota();guardaC();const n=`mi-avance-${today()}.json`,f=new File([JSON.stringify({app:LK,fecha:today(),datos:lee()})],n,{type:'application/json'});
+  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}localStorage.setItem(LK+'-copia',today());cu();M('Copia lista.')}
+  catch(e){if(e.name!=='AbortError')M('No se pudo guardar la copia. Intenta de nuevo.')}};
+ $('traer').onclick=()=>$('arch').click();
+ $('arch').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;
+  try{const j=JSON.parse(await f.text());if(j.app!==LK)throw 0;d=j.datos;const O=x=>x&&typeof x==='object'&&!Array.isArray(x);if(!O(d)||!Object.entries(d).every(([p,v])=>/^((dias|medidas)\/\d{4}-\d\d-\d\d|mes\/cierre)$/.test(p)&&O(v)))throw 0}catch{return M('Ese archivo no es una copia de esta app.')}
+  if(!confirm('Se reemplazará lo que hay ahora en este teléfono por esa copia. ¿Continuar?'))return;
+  try{localStorage.setItem(LK,JSON.stringify(d));db.avisa();M('Recuperaste tu copia.')}catch{M('No se pudo recuperar la copia.')}}}
+
 (async()=>{const NO='No se pueden abrir tus registros aquí. Entra a claude.ai con tu cuenta y abre la página de nuevo.';
  const tm=setTimeout(()=>{if(!ready)di('Tus registros están tardando. Revisa tu conexión; la página sigue intentando.')},10000);
- try{db=await window.claude?.use?.('db')}catch{}
+ try{db=LOCAL?(lee(),dbLocal()):await window.claude?.use?.('db')}catch{}
+ if(LOCAL&&db)prepara();
  if(!db){clearTimeout(tm);di(NO);return}
  const ok=new Set();for(const c of['dias','medidas','mes'])db.collection(c).onSnapshot(s=>{
   const n={};for(const d of s.docs)n[d.id]=d.data();for(const p in pend){const[a,id]=p.split('/');if(a===c){if(pend[p])n[id]=pend[p];else delete n[id]}}
