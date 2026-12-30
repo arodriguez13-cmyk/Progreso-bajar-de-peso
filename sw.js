@@ -1,5 +1,5 @@
 // Permite abrir la app sin internet. Con internet, siempre busca la versión más nueva.
-const C='avance-1',B=['./','manifest.webmanifest','icono-180.png','icono-192.png','icono-512.png'];
+const C='avance-2',B=['./','manifest.webmanifest','icono-180.png','icono-192.png','icono-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(B)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('avance-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
